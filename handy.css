@@ -1,0 +1,114 @@
+/* ---------- full screen, only the photo ---------- */
+#soloX,#mTabs,#bMore{display:none}
+body.solo header,body.solo #panel,body.solo #strip,body.solo #mTabs{display:none}
+body.solo{grid-template-rows:minmax(0,1fr)}
+body.solo main{grid-template-columns:minmax(0,1fr)}
+body.solo #stage{background:#000}
+body.solo #soloX{display:inline-flex;position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));z-index:7;opacity:.35;font-size:18px}
+body.solo #soloX:hover{opacity:1}
+
+/* ---------- fingers ---------- */
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#view,#ov,#crop,#show,#split .knob{touch-action:none}
+input[type=range]{touch-action:pan-y}
+.touch .th .x,.touch .look .lx,.touch .gn .act{display:block;opacity:1}
+.touch .sec>h3 .rst{opacity:1}
+.touch .row{min-height:42px}
+.touch input[type=range]{height:36px}
+.touch input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
+.touch .btn{height:42px}.touch .btn.icon{width:42px}
+.touch .chip{height:36px;padding:0 14px;border-radius:18px}
+.touch .mitem button{width:40px;height:38px}
+.touch .swatch{width:36px;height:36px}
+.touch #cropRect i{width:34px;height:34px}
+.touch #cropRect i[data-h=n],.touch #cropRect i[data-h=s]{width:44px;margin-left:-22px;height:22px}
+.touch #cropRect i[data-h=e],.touch #cropRect i[data-h=w]{height:44px;margin-top:-22px;width:22px}
+.touch #cropRect i[data-h=n]::before{inset:3px 8px 14px}.touch #cropRect i[data-h=s]::before{inset:14px 8px 3px}
+.touch #cropRect i[data-h=e]::before{inset:8px 3px 8px 14px}.touch #cropRect i[data-h=w]::before{inset:8px 14px 8px 3px}
+.touch input[type=text],.touch input[type=search],.touch select,.touch .row .num{font-size:16px}
+.touch .gc{-webkit-touch-callout:none}
+.touch .gc .cap{opacity:0}.touch .gc.sel .cap{opacity:1}
+
+/* ---------- phone layout ---------- */
+body.mob{height:100dvh;grid-template-rows:auto minmax(0,1fr) auto auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body.mob.solo{grid-template-rows:minmax(0,1fr);padding:0}
+.mob header{height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;gap:6px}
+.mob .brand span,.mob header .sep,.mob #bFolder,.mob #bAuto,.mob #bCrop,.mob #bMask,.mob #bHeal,.mob #bHdr,.mob #bClip,.mob #bCopy,.mob #bPaste,.mob #bSync,.mob #bHelp,.mob #bFull{display:none}
+.mob .brand{margin-right:0}
+.mob #bMore{display:inline-flex}
+.mob #bOpen,.mob #bCompare,.mob #bExport,.mob #bGal{font-size:0;gap:0;padding:0;width:40px;height:40px;justify-content:center}
+.mob #bGal span{display:none}
+.mob header .btn.icon{width:40px;height:40px}
+.mob header .btn svg{width:19px;height:19px}
+.mob main{display:flex;flex-direction:column}
+.mob #stage{flex:1;min-height:0}
+.mob #panel{display:none;border-left:0;border-top:1px solid var(--line)}
+.mob.mopen #panel{display:block;height:min(40dvh,330px)}
+.mob #histoWrap,.mob #sections~p,.mob #sections>.hint{display:none}
+.mob .sec{display:none;border:0}
+.mob .sec.mcur{display:block}
+.mob .sec.mcur .body{display:block}
+.mob .sec>h3{pointer-events:none;padding:6px 14px 2px}.mob .sec>h3 .chev{display:none}.mob .sec>h3 .rst{pointer-events:auto;padding:8px}
+.mob #looks{display:flex;overflow-x:auto;scrollbar-width:none}
+.mob #looks .look{flex:0 0 96px}
+.mob #curve{height:200px}
+.mob #strip{height:74px;padding:7px 10px;gap:6px}
+.mob #strip .th,.mob #strip .th canvas{height:58px}.mob #strip .th canvas{width:auto!important}
+.mob #strip .addth{height:58px;width:52px}
+.mob.mopen #strip,.mob.gal #strip,.mob #strip:has(>.empty){display:none}
+.mob #mTabs{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--panel);border-top:1px solid var(--line);padding:0 6px env(safe-area-inset-bottom)}
+.mob.solo #mTabs,.mob.gal #mTabs{display:none}
+#mTabs button{flex:none;height:50px;padding:0 13px;border:0;background:none;color:#b9bcc4;font-size:14px;position:relative}
+#mTabs button.on{color:var(--accent)}
+#mTabs button.on::after{content:"";position:absolute;left:13px;right:13px;top:0;height:2px;background:var(--accent)}
+.mob #cropbar{bottom:8px;gap:6px;padding:6px;max-width:calc(100% - 12px)}
+.mob #cropbar .btn{padding:0 10px;font-size:12.5px;height:38px}
+.mob #empty{padding:12px}.mob .dropcard{padding:24px 18px}.mob .dropcard img{width:64px;height:64px}.mob #eFolder{display:none}
+.mob #toast{top:calc(62px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-14px);width:max-content;max-width:92vw;text-align:center}
+.mob #toast.show{transform:translate(-50%,0)}
+.mob.land main{flex-direction:row}
+.mob.land.mopen #panel{height:auto;width:min(46vw,340px);border-top:0;border-left:1px solid var(--line)}
+.mob.land #strip{display:none}
+.mob dialog{width:calc(100vw - 20px)!important;max-width:none;max-height:92dvh;overflow-y:auto}
+.mob dialog .dfoot{flex-wrap:wrap;position:sticky;bottom:0;background:var(--panel)}
+.mob #sGrid{grid-template-columns:repeat(2,1fr);max-height:none}
+.mob .sug canvas{height:min(130px,22vh)}
+.mob #hList{grid-template-columns:repeat(2,1fr);max-height:none}
+.mob .hopt{grid-template-columns:1fr}
+.mob #dHelp .keys{display:none}
+dialog.more{margin-bottom:12px}
+dialog.more .dbody{display:grid;gap:6px;padding:12px}
+dialog.more .btn{justify-content:flex-start;height:46px;font-size:15px}
+.fing{display:none}.mob .fing{display:grid}
+
+/* gallery */
+.mob #gal{inset:calc(52px + env(safe-area-inset-top)) 0 0 0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+body.mob.gal header>#bHdr,body.mob.gal header>#bHelp{display:none}
+body.mob.gal header>#bMore{display:inline-flex!important}
+body.mob.gal header>#bOpen{display:inline-flex!important}
+.mob #gNav{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.mob #gViews,.mob #gAlbums{display:contents}
+.mob .gh{padding:0;flex:none;gap:4px}.mob .gh button{width:38px;height:36px;background:var(--panel2)}
+.mob .gn{flex:none;height:36px;border-radius:18px;background:var(--panel2);padding:0 13px;gap:6px}
+.mob .gn .nm{overflow:visible}.mob .gn:not(.on) .act{display:none}.mob .gn .act{width:30px;height:32px;font-size:15px}
+.mob #gNav .hint{white-space:nowrap;margin:0}
+.mob #gMain{grid-template-rows:auto minmax(0,1fr)}
+.mob #gBar{padding:8px 10px;gap:8px}
+.mob #gBar h2,.mob #gCount,.mob #gBar .spacer,.mob #gCell,.mob #gShow,.mob #gImport{display:none}
+.mob #gSearch{flex:1;min-width:0;width:auto;height:40px}.mob #gSort{height:40px;max-width:46vw}
+.mob #gGrid{--ch:118px!important;padding:2px 8px calc(96px + env(safe-area-inset-bottom));gap:4px}
+.mob .gc,.mob .gc::after{border-radius:4px}
+.mob #gSel{left:0;right:0;bottom:0;transform:none;border-radius:14px 14px 0 0;overflow-x:auto;scrollbar-width:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.mob #gSel>*{flex:none}.mob #gStars button{font-size:24px;padding:0 3px}
+.mob #vBar{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;flex-wrap:wrap;justify-content:center}
+.mob #vBar [data-v=prev],.mob #vBar [data-v=next]{display:none}
+.mob #vStars{width:100%;justify-content:center}.mob #vStars button{font-size:30px;padding:0 6px}
+.mob #vTop{top:calc(12px + env(safe-area-inset-top));left:14px;right:14px}
+
+/* corner handles inside the picture, otherwise its edge cuts them off */
+#cropRect i[data-h=nw]{left:0;top:0}#cropRect i[data-h=ne]{right:0;top:0}#cropRect i[data-h=sw]{left:0;bottom:0}#cropRect i[data-h=se]{right:0;bottom:0}
+.touch #cropRect i[data-h=nw]::before,.touch #cropRect i[data-h=ne]::before,.touch #cropRect i[data-h=sw]::before,.touch #cropRect i[data-h=se]::before{border-width:4px}
+.touch #cropRect i[data-h=nw]::before{border-right-width:0;border-bottom-width:0}.touch #cropRect i[data-h=ne]::before{border-left-width:0;border-bottom-width:0}
+.touch #cropRect i[data-h=sw]::before{border-right-width:0;border-top-width:0}.touch #cropRect i[data-h=se]::before{border-left-width:0;border-top-width:0}
+.touch .kbd,.mob #gCropOpen{display:none}
+@media (min-width:821px) and (min-height:600px){.mob dialog{width:min(620px,92vw)!important}.mob #sGrid{grid-template-columns:repeat(3,1fr)}.mob #gGrid{--ch:170px!important}}
